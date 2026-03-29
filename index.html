@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luffy One Piece Edition - Store</title>
+  <meta name="description" content="Get your exclusive One Piece anime merchandise. Buy straw hats, devil fruits, and haki boots at the best anime store on the Grand Line.">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="main-nav">
+    <div class="logo">⚓ Luffy Store</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <span id="user-info-section">
+        <button id="login-btn" class="btn-nav">Login</button>
+        <span id="user-display" style="display: none; color: var(--secondary); font-weight: bold; margin-left: 1rem;"></span>
+        <button id="logout-btn" class="btn-nav" style="display: none;">Logout</button>
+      </span>
+    </div>
+    <div class="cart-icon" id="cart-btn" aria-label="Open Cart">
+      🛒 <span class="cart-badge" id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <h1>Become the Pirate King</h1>
+      <p>Gear up with the best anime goods exclusively from the Grand Line.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn-primary">Explore Treasures</a>
+        <button id="join-crew-btn" class="btn-secondary">Join the Crew</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grand Line Map Section -->
+  <section class="map-section" id="map">
+    <h2>The Grand Line Navigator</h2>
+    <div class="map-container">
+      <div class="map-overlay-text">Grand Line</div>
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" alt="Vintage Grand Line Map" class="grand-line-map">
+      
+      <!-- Markers -->
+      <div class="map-marker" style="top: 30%; left: 15%;">
+        <div class="marker-dot"></div>
+        <span class="marker-label">Loguetown</span>
+      </div>
+      <div class="map-marker" style="top: 45%; left: 35%;">
+        <div class="marker-dot"></div>
+        <span class="marker-label">Drum Kingdom</span>
+      </div>
+      <div class="map-marker" style="top: 60%; left: 55%;">
+        <div class="marker-dot"></div>
+        <span class="marker-label">Alabasta</span>
+      </div>
+      <div class="map-marker" style="top: 35%; left: 75%;">
+        <div class="marker-dot"></div>
+        <span class="marker-label">Water 7</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <main class="shop-section" id="shop">
+    <h2>Featured Treasures</h2>
+    <div class="products-grid" id="products">
+      <!-- Products injected here by JS -->
+    </div>
+  </main>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cart-overlay">
+    <div class="cart-modal">
+      <div class="cart-header">
+        <h3>Your Treasure Chest</h3>
+        <button class="close-btn" id="close-cart" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cart">
+        <!-- Cart Items injected here by JS -->
+      </div>
+      <div class="cart-footer">
+        <div class="total" id="cart-total">Total: $0</div>
+        <button class="btn-primary checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Crew Overlay -->
+  <div class="modal-overlay" id="crew-overlay">
+    <div class="form-modal">
+      <div class="cart-header">
+        <h3>Join the Straw Hat Crew</h3>
+        <button class="close-btn" id="close-crew" aria-label="Close Form">&times;</button>
+      </div>
+      <form id="crew-form" class="crew-form">
+        <p>Enter your details to receive your official bounty poster and crew updates!</p>
+        <div class="form-group">
+          <label for="crew-email">Email ID</label>
+          <input type="email" id="crew-email" required placeholder="pirate@grandline.com">
+        </div>
+        <div class="form-group">
+          <label for="crew-phone">Phone Number</label>
+          <input type="tel" id="crew-phone" required placeholder="+1 234 567 8900">
+        </div>
+        <button type="submit" class="btn-primary w-100">Enlist Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Overlay -->
+  <div class="modal-overlay" id="login-overlay">
+    <div class="form-modal">
+      <div class="cart-header">
+        <h3>Agent Login</h3>
+        <button class="close-btn" id="close-login" aria-label="Close Login">&times;</button>
+      </div>
+      <form id="login-form" class="crew-form">
+        <p>Enter your Baroque Works Codename to access the network.</p>
+        <div class="form-group">
+          <label for="login-username">Codename</label>
+          <input type="text" id="login-username" required placeholder="e.g. Mr 0, Miss Wednesday">
+        </div>
+        <button type="submit" class="btn-primary w-100">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Overlay -->
+  <div class="modal-overlay" id="payment-overlay">
+    <div class="form-modal">
+      <div class="cart-header">
+        <h3>Secure Checkout</h3>
+        <button class="close-btn" id="close-payment" aria-label="Close Payment">&times;</button>
+      </div>
+      <form id="payment-form" class="crew-form">
+        <p>Transfer your Beri securely through the Grand Line network.</p>
+        <div class="form-group">
+          <label for="card-name">Cardholder Name</label>
+          <input type="text" id="card-name" required placeholder="Monkey D. Luffy">
+        </div>
+        <div class="form-group">
+          <label for="card-number">Den Den Mushi Code (Card Number)</label>
+          <input type="text" id="card-number" required pattern="\d{16}" placeholder="1234 5678 9101 1121" title="Please enter 16 digits without spaces">
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <div class="form-group" style="flex: 1;">
+            <label for="card-exp">Expiry (MM/YY)</label>
+            <input type="text" id="card-exp" required placeholder="12/26">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label for="card-cvv">CVV</label>
+            <input type="text" id="card-cvv" required pattern="\d{3,4}" placeholder="123">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-100" id="pay-submit-btn">Pay Now</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

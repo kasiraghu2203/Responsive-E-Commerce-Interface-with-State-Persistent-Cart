@@ -1,0 +1,50 @@
+const productsEl = document.getElementById('products');
+const cartEl = document.getElementById('cart');
+const products = [
+  {id: 1, name: 'Straw Hat', price: 50},
+  {id: 2, name: 'Devil Fruit', price: 120},
+  {id: 3, name: 'Haki Boots', price: 80},
+];
+const cart = {};
+
+function renderProducts() {
+  productsEl.innerHTML = '';
+  products.forEach(p => {
+    const card = document.createElement('div');
+    card.innerHTML = `
+      <strong>${p.name}</strong> - $${p.price}
+      <button data-id="${p.id}">Add to cart</button>
+    `;
+    card.querySelector('button').addEventListener('click', () => addToCart(p.id));
+    productsEl.appendChild(card);
+  });
+}
+
+function renderCart() {
+  cartEl.innerHTML = '';
+  const items = Object.values(cart);
+  if (!items.length) {
+    cartEl.textContent = 'Cart is empty';
+    return;
+  }
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.textContent = `${item.name} x${item.qty} = $${item.qty * item.price}`;
+    cartEl.appendChild(row);
+  });
+  const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
+  const totalEl = document.createElement('div');
+  totalEl.innerHTML = `<strong>Total: $${total}</strong>`;
+  cartEl.appendChild(totalEl);
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  cart[id] = cart[id] || {...product, qty: 0};
+  cart[id].qty += 1;
+  renderCart();
+}
+
+renderProducts();
+renderCart();
